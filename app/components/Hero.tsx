@@ -3,7 +3,10 @@ import { portfolioData } from "../data/portfolioData";
 import { FileText, ArrowDown, Mail } from "lucide-react";
 
 export default function Hero() {
-  const { personal } = portfolioData;
+  const { personal, flagshipProjects, compactProjects, moreProjects } = portfolioData;
+  const allProjects = [...flagshipProjects, ...compactProjects, ...moreProjects];
+  const liveDemoCount = allProjects.filter((p) => Boolean(p.liveUrl)).length;
+  const derivedProofLine = `${allProjects.length} shipped projects · ${liveDemoCount} with live demos`;
 
   return (
     <section id="home" className="hero-section">
@@ -12,6 +15,7 @@ export default function Hero() {
           {/* Left Column */}
           <div className="hero-text-col">
             <h1 className="hero-title">{personal.name}</h1>
+            <p className="hero-role-headline">{personal.roleHeadline}</p>
             <p className="hero-degree">{personal.degree}</p>
 
             <p className="hero-bio">{personal.bio}</p>
@@ -20,7 +24,7 @@ export default function Hero() {
             <div className="hero-meta-panel">
               <div className="meta-row">
                 <span className="meta-bullet" aria-hidden="true">•</span>
-                <span className="meta-bold">{personal.proofLine}</span>
+                <span className="meta-bold">{derivedProofLine}</span>
               </div>
               <div className="meta-row">
                 <span className="meta-bullet" aria-hidden="true">•</span>

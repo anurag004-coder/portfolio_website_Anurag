@@ -58,12 +58,12 @@ export const portfolioData = {
   personal: {
     name: "Anurag Ashu",
     shortName: "Anurag",
+    roleHeadline: "AI/ML Engineer | RAG, Computer Vision, LLM Applications",
     degree: "B.Tech in Artificial Intelligence & Machine Learning",
     university: "Adamas University",
     availability: "Graduating 2027 · open to ML internships and full-time roles",
-    proofLine: "6 shipped projects with live demos",
     tagline: "Building computer vision, RAG with citations, and NLP systems end to end.",
-    bio: "Final-year student specializing in practical AI systems. I focus on spatial computer vision, retrieval-augmented generation with verified source citations, and domain-adapted NLP sequence classification.",
+    bio: "Final-year student specializing in practical AI systems. I focus on spatial computer vision, retrieval-augmented generation with verified source citations, explainable clinical ML, and domain-adapted NLP.",
     location: "Kolkata, India",
     email: "anuragjha724@gmail.com",
     github: "https://github.com/anurag004-coder",
@@ -90,13 +90,24 @@ export const portfolioData = {
   internships: [
     {
       role: "Data Scientist Intern",
-      company: "Magillabs Technology Private Limited",
+      company: "Magillabs Technology Private Limited (Second Brain Labs)",
       period: "Jun 2026 – Jul 2026",
       location: "Remote",
       description: "Exploratory data analysis and baseline ML modeling on enterprise datasets.",
       bullets: [
-        "Preprocessed multi-source tabular datasets and conducted distribution analysis for statistical anomaly detection.",
-        "Built predictive machine learning baseline models and assembled reporting dashboards for metric tracking."
+        "Preprocessed multi-source enterprise datasets and conducted exploratory distribution analysis for statistical anomaly detection.",
+        "Built predictive machine learning baseline models and assembled interactive reporting dashboards for internal metric tracking."
+      ]
+    },
+    {
+      role: "Operations Manager",
+      company: "Autoikigai",
+      period: "May 2025 – Present",
+      location: "Remote (Texas, US)",
+      description: "Workflow automation and Agency Management System data pipelines.",
+      bullets: [
+        "Spearheaded workflow automation and system integrations across US insurance agency clients, eliminating 20+ hours/week of repetitive manual administration.",
+        "Engineered automated data pipelines integrating directly with AMS360, Applied Epic, EZLynx, and HawkSoft for COI requests and client intake."
       ]
     },
     {
@@ -106,7 +117,7 @@ export const portfolioData = {
       location: "Remote",
       description: "Operational metric analysis and structured reporting.",
       bullets: [
-        "Analyzed operational engagement data and compiled structured summary reports.",
+        "Analyzed operational engagement metrics and compiled structured summary reports.",
         "Awarded Certificate of Appreciation for technical commitment and timely delivery."
       ]
     }
@@ -114,7 +125,7 @@ export const portfolioData = {
 
   certifications: [
     {
-      title: "Agentic AI Certified Foundations Associate",
+      title: "Oracle Certified Foundations Associate — Agentic AI",
       issuer: "Oracle University",
       date: "Aug 2026",
       credentialId: "330864404AAI26OFA"
@@ -138,29 +149,46 @@ export const portfolioData = {
       credentialId: "ajeropc7do2r-1787637410"
     },
     {
+      title: "Introduction to Large Language Models",
+      issuer: "Google Cloud",
+      date: "2026"
+    },
+    {
       title: "Elements of AI (2 ECTS Credits)",
       issuer: "University of Helsinki & MinnaLearn",
       date: "Aug 2026",
       credentialId: "mooc.fi: vl3o2m921or"
+    },
+    {
+      title: "Natural Language Processing (NLP) & Text Mining",
+      issuer: "Simplilearn",
+      date: "Aug 2026",
+      credentialId: "10637608"
+    },
+    {
+      title: "Data Science with Python Step by Step",
+      issuer: "MindLuster",
+      date: "Aug 2026",
+      credentialId: "54d049fa"
     }
   ] as CertificationItem[],
 
   skills: [
     {
       category: "Languages",
-      items: ["Python", "C/C++", "TypeScript", "JavaScript", "SQL"]
+      items: ["Python", "C/C++", "SQL", "JavaScript", "TypeScript"]
     },
     {
-      category: "Machine Learning & Vision",
-      items: ["PyTorch", "YOLOv11x", "ByteTrack", "OpenCV", "Scikit-Learn", "XGBoost", "Hugging Face Transformers"]
+      category: "ML, Deep Learning & XAI",
+      items: ["PyTorch", "TensorFlow", "Scikit-Learn", "XGBoost", "YOLOv11", "ByteTrack", "OpenCV", "SHAP", "LIME", "PCA"]
     },
     {
-      category: "RAG & Backend Systems",
-      items: ["FastAPI", "Qdrant Vector DB", "BM25 Retrieval", "SQLite", "Docker", "Next.js", "Streamlit"]
+      category: "RAG, NLP & Backend",
+      items: ["FastAPI", "Qdrant Vector DB", "BM25 Retrieval", "Cross-Encoder Reranking", "Hugging Face Transformers", "PostgreSQL", "SQLite", "Docker", "Next.js", "Streamlit"]
     },
     {
-      category: "Data & Evaluation Tools",
-      items: ["Pandas", "NumPy", "Plotly", "Matplotlib", "Git", "Linux / Bash"]
+      category: "Data & Testing Tools",
+      items: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly", "Pytest", "Git", "Linux / Bash"]
     }
   ],
 

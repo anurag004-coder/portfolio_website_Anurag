@@ -272,8 +272,15 @@ body {
   margin-bottom: 0.4rem;
 }
 
+.hero-role-headline {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
 .hero-degree {
-  font-size: 1.15rem;
+  font-size: 1.02rem;
   font-weight: 600;
   color: var(--accent-vermilion);
   margin-bottom: 1rem;

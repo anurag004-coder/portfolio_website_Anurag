@@ -39,9 +39,9 @@ export default function Education() {
               </div>
             </div>
 
-            {/* Internships Card */}
+            {/* Experience & Internships Card */}
             <div className="experience-panel">
-              <h3 className="sub-panel-title">Internships</h3>
+              <h3 className="sub-panel-title">Experience &amp; Internships</h3>
               {internships.map((intern) => (
                 <div key={intern.company} className="timeline-item">
                   <div className="item-role">{intern.role}</div>
