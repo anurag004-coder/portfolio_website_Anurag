@@ -273,9 +273,9 @@ export const portfolioData = {
       approach:
         "Built a Next.js App Router storefront with a trigonometric wrist-fit calculator evaluating lug overhang against flat wrist width, paired with a FastAPI REST backend, SQLite order persistence, IP rate limiting (6 req/min), and offline local concierge fallback.",
       measuredResult: {
-        value: "21 / 25 Backend Tests · Live Storefront",
-        label: "Auth & Security Suite",
-        method: "Admin 401/429 rate-limit and policy citation checks pass cleanly in pytest (4 schema/cookie test fixes tracked on backend); frontend live on Vercel with offline catalog fallback."
+        value: "25 / 25 Backend Tests · Live Storefront",
+        label: "Auth, Security & API Suite",
+        method: "All 25 pytest checks pass across admin 401/429 rate-limit, toggle-stock auth guard, RAG routing, and GST invoicing; frontend live on Vercel with offline catalog fallback."
       },
       designNotes:
         "Next.js 13 App Router, TypeScript, Tailwind CSS, FastAPI REST API, SQLite/PostgreSQL SQLAlchemy schema, Render blueprint prepared for backend hosting.",
