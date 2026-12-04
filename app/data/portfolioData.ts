@@ -192,8 +192,30 @@ export const portfolioData = {
     }
   ],
 
-  // 3 Flagship Projects (Expanded)
+  // 3 Flagship Projects (AI/ML Job Market Priority: RAG -> Computer Vision -> Explainable ML Benchmark)
   flagshipProjects: [
+    {
+      id: "studymind",
+      title: "StudyMind — Grounded Study Assistant with Verified Citations",
+      category: "Retrieval-Augmented Generation (RAG)",
+      problem:
+        "Conventional conversational LLMs frequently hallucinate facts and lack verbatim citations when students query dense textbooks, lecture slides, and research papers.",
+      approach:
+        "Engineered a retrieval and verification pipeline combining dense embeddings and BM25Plus via Reciprocal Rank Fusion (k=60), untrusted context fencing to resist prompt injection, deterministic verbatim quote-matching with PDF split-viewer highlighting, and explicit abstention when evidence is weak.",
+      measuredResult: {
+        value: "100.00% Recall@6 · 100.00% Verbatim Citation Accuracy",
+        label: "40-Query Evaluation",
+        method: "Evaluated offline in-memory over 20 answerable, 10 unanswerable, and 10 adversarial queries (Dense-only 80.0% vs BM25-only 95.0% vs Hybrid RRF 100.0%; MRR 0.8517; 90.0% abstention correctness; 100.0% injection resistance; 4.66 ms p95; using MockEmbeddingAdapter BoW vectors + extractive fallback)."
+      },
+      designNotes:
+        "FastAPI + SQLAlchemy backend, Qdrant / in-memory vector store + BM25Plus lexical index, RapidFuzz quote verifier, sliding-window rate limiter (60 req/min/user), 71 pytest tests passing.",
+      stack: ["Python", "FastAPI", "Qdrant", "BM25", "SQLAlchemy", "PostgreSQL", "Docker", "Pytest"],
+      imageSrc: "/projects/studymind.png",
+      diagramSrc: "/projects/studymind-arch.svg",
+      imageAlt: "StudyMind grounded chat UI displaying verified inline citations and source previews",
+      diagramAlt: "StudyMind grounded retrieval and citation verification architecture diagram",
+      githubUrl: "https://github.com/anurag004-coder/studymind"
+    },
     {
       id: "football-analysis-computer-vision",
       title: "Autonomous Football Computer Vision & Tactical Pipeline",
@@ -201,15 +223,15 @@ export const portfolioData = {
       problem:
         "Single-camera broadcast football footage lacks automated 2D pitch coordinates, space control maps, and player physical telemetry without costly multi-camera stadium rigs.",
       approach:
-        "Implemented a two-pass computer vision pipeline coupling YOLOv11x detection with a modified ByteTrack algorithm, HSV pitch-masked K-Means kit clustering, 4-point planar homography projection onto FIFA pitch dimensions, and dynamic Voronoi space control partitions.",
+        "Implemented a two-pass computer vision pipeline coupling YOLOv11 detection with ByteTrack association, HSV pitch-masked K-Means kit clustering, planar homography projection onto 105m × 68m FIFA pitch coordinates, and dynamic Voronoi space control partitions.",
       measuredResult: {
-        value: "Feed: 1080p @ 30/60 fps",
-        label: "Processed Input",
-        method: "Evaluated on single uncalibrated broadcast footage without wearable GPS tracking"
+        value: "8.80 FPS (RTX 3050 GPU) · 0.0 Jump Switches/min",
+        label: "Proxy Tracking & Throughput Benchmark",
+        method: "Live 100-frame run on sample_match.mp4 (1920×1080 @ 25 fps, yolo11n.pt): 13.61 avg players/frame, 41.5% short-track fragmentation (<10f); 30.1%–41.0% fragmentation across saved 500-frame clips. MOTA/IDF1/mAP50 not formally benchmarked (no ground-truth MOT labels)."
       },
       designNotes:
-        "YOLOv11x + ByteTrack tracking, 105m × 68m FIFA pitch model, dynamic Voronoi space partitions, passing volume network graphs. Tracking ID stability not formally benchmarked on standard MOT test datasets.",
-      stack: ["Python", "PyTorch", "YOLOv11x", "ByteTrack", "OpenCV", "Docker", "Vercel"],
+        "YOLOv11 + ByteTrack tracking, 105m × 68m FIFA pitch model, <0.10 px synthetic 4-point unit test, dynamic Voronoi space partitions, directed passing volume graphs.",
+      stack: ["Python", "PyTorch", "YOLOv11", "ByteTrack", "OpenCV", "Docker", "Vercel"],
       imageSrc: "/projects/football-cv.jpg",
       diagramSrc: "/projects/football-cv-arch.svg",
       imageAlt: "Football computer vision tracking showing player bounding boxes and tactical radar",
@@ -218,50 +240,49 @@ export const portfolioData = {
       githubUrl: "https://github.com/anurag004-coder/football-analysis-computer-vision"
     },
     {
-      id: "studymind",
-      title: "StudyMind — Grounded Study Assistant with Verified Citations",
-      category: "Retrieval-Augmented Generation (RAG)",
+      id: "cardio-pulse-diagnostics",
+      title: "Cardio Pulse Diagnostics — Clinical ML Benchmark & XAI Simulator",
+      category: "Tabular ML Benchmarking & Explainable AI",
       problem:
-        "Conventional conversational LLMs frequently hallucinate facts and lack verbatim citations when students query dense textbooks, lecture slides, and research papers.",
+        "Clinical cardiovascular records contain physiological anomalies and collinear blood-pressure/BMI signals that inflate error rates and obscure bedside risk factors.",
       approach:
-        "Developed a retrieval pipeline combining Reciprocal Rank Fusion of dense embeddings and lexical BM25 search, untrusted context fencing to mitigate prompt injection, deterministic quote-matching with PDF split-viewer highlighting, and explicit abstention when evidence is insufficient.",
+        "Built a zero-leakage pipeline filtering 1,437 anomalies out of 70,000 records into a balanced 6,000-patient cohort (14 engineered hemodynamic/BMI features), benchmarking 6 classifiers with 10-component PCA under 5-fold stratified CV and deploying global SHAP & local LIME explanations into an ECG-paper Vercel simulator.",
       measuredResult: {
-        value: "Verbatim Quote-Matching",
-        label: "Grounding Precision",
-        method: "Every factual claim bound to verified source chunk; clean abstention when evidence is weak"
+        value: "0.8035 ROC-AUC (SVM + PCA) · 75.92% Accuracy (RF + PCA)",
+        label: "Held-Out Test Benchmark (N = 1,200)",
+        method: "Stratified 80/20 split (4,800 train / 1,200 test): RBF-SVM + PCA reached 0.8035 AUC (5-fold CV 0.7835 ± 0.0181); Random Forest + PCA gained +0.0064 AUC to 0.8014 (0.7454 F1). 10 PCA components retained 96.61% variance."
       },
       designNotes:
-        "Hybrid retrieval (dense vector embeddings + lexical BM25), Qdrant vector database, sliding-window rate limit (60 req/min per user), tenant data isolation.",
-      stack: ["Python", "FastAPI", "Qdrant", "SQLAlchemy", "BM25", "Docker", "Vercel"],
-      diagramSrc: "/projects/studymind-arch.svg",
-      diagramAlt: "StudyMind grounded retrieval and citation verification architecture diagram",
-      liveUrl: "https://frontend-mu-seven-gmmp4fw1jh.vercel.app",
-      githubUrl: "https://github.com/anurag004-coder/studymind"
-    },
-    {
-      id: "mono-time",
-      title: "Mono Time — Timepiece Storefront & Wrist-Fit Sizing Calculator",
-      category: "Full-Stack Web & Sizing Heuristics",
-      problem:
-        "Online watch buyers cannot verify whether a specific case diameter and lug-to-lug span will fit their wrist circumference, leading to sizing return rates, while standard e-commerce bots lack inventory-grounded recommendation logic.",
-      approach:
-        "Built a boutique storefront combining procedural 3D chronometer rendering in Three.js, a trigonometric wrist-fit calculator mapping circumference to flat wrist width to evaluate lug overhang, and an AI horology assistant with local offline RAG fallback and persistent SQLite order storage.",
-      measuredResult: {
-        value: "Lug Overhang Check",
-        label: "Fit Validation",
-        method: "Trigonometric evaluation mapping wrist circumference to flat wrist surface width"
-      },
-      designNotes:
-        "Next.js App Router, Three.js WebGL procedural watch model, FastAPI REST backend, in-memory IP rate limiter (6 req/min), SQLite relational database for orders.",
-      stack: ["Next.js", "TypeScript", "FastAPI", "SQLite", "Three.js", "Tailwind CSS"],
-      imageSrc: "/projects/mono-time.png",
-      imageAlt: "Mono Time storefront interface with watch details and sizing calculations",
-      githubUrl: "https://github.com/anurag004-coder/mono-time"
+        "Zero-leakage StandardScaler + PCA fit exclusively on training fold; SVM, Random Forest, XGBoost, Logistic Regression, AdaBoost, Decision Tree compared side by side; static Vercel ECG simulator.",
+      stack: ["Python", "Scikit-Learn", "XGBoost", "PCA", "SHAP", "LIME", "Pandas", "Vercel"],
+      imageSrc: "/projects/cardio-pulse.png",
+      imageAlt: "Cardio Pulse Diagnostics ECG-paper clinical risk simulator and PCA benchmark UI",
+      liveUrl: "https://cardio-pulse-diagnostics.vercel.app",
+      githubUrl: "https://github.com/anurag004-coder/cardio-pulse-diagnostics"
     }
   ] as FlagshipProject[],
 
-  // Compact Projects
+  // Compact Projects (Other Shipped Systems)
   compactProjects: [
+    {
+      id: "mono-time",
+      title: "Mono Time — Timepiece Storefront & Wrist-Fit Concierge",
+      category: "Full-Stack Web & Sizing Heuristics",
+      problem:
+        "Online watch buyers cannot verify whether a specific case diameter and lug-to-lug span will fit their wrist circumference, leading to sizing returns, while standard bots lack catalog-grounded advice.",
+      approach:
+        "Built a Next.js App Router storefront with a trigonometric wrist-fit calculator evaluating lug overhang against flat wrist width, paired with a FastAPI REST backend, SQLite order persistence, IP rate limiting (6 req/min), and offline local concierge fallback.",
+      measuredResult: {
+        value: "21 / 25 Backend Tests · Live Storefront",
+        label: "Auth & Security Suite",
+        method: "Admin 401/429 rate-limit and policy citation checks pass cleanly in pytest (4 schema/cookie test fixes tracked on backend); frontend live on Vercel with offline catalog fallback."
+      },
+      designNotes:
+        "Next.js 13 App Router, TypeScript, Tailwind CSS, FastAPI REST API, SQLite/PostgreSQL SQLAlchemy schema, Render blueprint prepared for backend hosting.",
+      stack: ["Next.js", "TypeScript", "FastAPI", "SQLite", "Tailwind CSS", "Vercel"],
+      liveUrl: "https://frontend-mu-seven-gmmp4fw1jh.vercel.app",
+      githubUrl: "https://github.com/anurag004-coder/mono-time"
+    },
     {
       id: "financial-sentiment-analyzer",
       title: "Context-Aware Financial Sentiment Analyzer",
@@ -269,14 +290,14 @@ export const portfolioData = {
       problem:
         "General sentiment models misinterpret financial idioms, treating cost-cutting or restructuring as negative rather than positive investor signals.",
       approach:
-        "Deployed a specialized DistilRoBERTa sequence classification pipeline to evaluate corporate earnings statements, tested against Financial PhraseBank with dynamic batch evaluation (1–50 items).",
+        "Deployed and evaluated a pre-trained financial DistilRoBERTa model (mrm8488/distilroberta-finetuned-financial-news-sentiment-analysis); built the batch evaluation interface and benchmark harness against Financial PhraseBank (1–50 items).",
       measuredResult: {
         value: "98.23% Accuracy",
         label: "Benchmark Accuracy",
         method: "Evaluated on Financial PhraseBank (sentences_allagree test set, batch size 1–50)"
       },
       designNotes:
-        "DistilRoBERTa backbone (mrm8488/distilroberta-finetuned-financial-news-sentiment-analysis), 3-class softmax (Positive, Negative, Neutral), Streamlit web interface.",
+        "Pre-trained DistilRoBERTa backbone (mrm8488/distilroberta-finetuned-financial-news-sentiment-analysis), 3-class softmax (Positive, Negative, Neutral), Streamlit interface with ISO-8859-1 CSV ingestion.",
       stack: ["Python", "DistilRoBERTa", "Hugging Face", "PyTorch", "Streamlit", "Pandas"],
       liveUrl: "https://financialsentimentanalyzer04.streamlit.app/",
       githubUrl: "https://github.com/anurag004-coder/Financial_Sentiment_Analyzer"
@@ -286,16 +307,16 @@ export const portfolioData = {
       title: "Custom Sentiment Analysis Transformer Dashboard",
       category: "NLP & Sequence Classification",
       problem:
-        "Off-the-shelf sentiment models lack domain-adapted sequence classification and intuitive interfaces for batch dataset analysis.",
+        "Off-the-shelf sentiment heuristics miss negation and context, requiring custom Transformer weights and a clean batch-scoring interface.",
       approach:
-        "Fine-tuned a DistilBERT sequence classification model (Anurag4848/sentiment-analysis-custom), published weights to Hugging Face Hub, and engineered an interactive Streamlit application supporting single-sentence evaluation and bulk CSV ingestion.",
+        "Fine-tuned a 2-class DistilBERT sequence classification model (Anurag4848/sentiment-analysis-custom), published safetensors weights to Hugging Face Hub, engineered a Streamlit dashboard for single-text and CSV/Excel scoring, and benchmarked weights on SST-2 validation.",
       measuredResult: {
-        value: "Inference Verified",
-        label: "Model Execution",
-        method: "Batch and single-text evaluation verified; not formally benchmarked on a public held-out split"
+        value: "86.12% Accuracy · 0.8612 Macro-F1",
+        label: "External Cross-Dataset Benchmark (SST-2 Validation)",
+        method: "Evaluated on all 872 labeled sentences of stanfordnlp/sst2 validation split (Neg F1: 0.8617, Pos F1: 0.8608); original fine-tuning dataset was unrecorded so SST-2 serves as an external benchmark."
       },
       designNotes:
-        "DistilBERT sequence classification encoder (66.95M parameters) hosted on Hugging Face Model Hub, Streamlit Cloud deployment with Plotly distribution charts.",
+        "DistilBERT encoder (66.95M parameters) hosted on Hugging Face Hub, Streamlit Cloud deployment with Plotly distribution charts and Model Card documentation.",
       stack: ["Python", "PyTorch", "Hugging Face Transformers", "Streamlit", "Plotly"],
       liveUrl: "https://custom-sentiment-analysis-dashboard-fine-tuned-ai-model-pkgxql.streamlit.app/",
       githubUrl: "https://github.com/anurag004-coder/Custom-Sentiment-Analysis-Dashboard-fine-tuned-AI-model."
@@ -309,17 +330,17 @@ export const portfolioData = {
       title: "Calorie Expenditure Prediction Engine",
       category: "Predictive Modeling & Regression",
       problem:
-        "Estimating caloric burn during exercise requires non-linear regression across multiple correlated physiological and telemetry signals.",
+        "Estimating caloric burn during exercise requires non-linear regression across correlated physiological and workout telemetry signals.",
       approach:
-        "Cleaned and normalized multi-dimensional exercise telemetry, trained an XGBoost Regressor on 15,000 samples (80/20 train/test split: 12,000 train, 3,000 test), and serialized the model with Pickle for low-latency web inference.",
+        "Merged 15,000 exercise and calorie samples (80/20 split: 12,000 train / 3,000 test), trained an XGBoost Regressor, migrated model loading from Pickle to Joblib with trusted-source checks, and exported gain feature importance visualizations.",
       measuredResult: {
-        value: "MAE = 1.48 kcal",
-        label: "Mean Absolute Error",
-        method: "Measured on 3,000 held-out test samples (7 biometric features: heart rate, duration, body temp, weight, height, age, sex)"
+        value: "MAE = 1.48 kcal (Baseline) · 1.2248 kcal (Tuned)",
+        label: "Mean Absolute Error (N = 3,000 Test Split)",
+        method: "Initial notebook baseline measured MAE = 1.48 kcal; tuned train_model.py (300 estimators, lr 0.05, max_depth 5) measured MAE = 1.2248 kcal and R² = 0.9992 on the 3,000 held-out test samples."
       },
       designNotes:
-        "XGBoost Regressor (300 estimators, learning rate 0.05, max depth 5), serialized model file cached in memory, Streamlit GUI with BMI calculation.",
-      stack: ["Python", "XGBoost", "Scikit-Learn", "NumPy", "Pandas", "Streamlit"],
+        "XGBoost Regressor serialized via Joblib, 7 biometric inputs (Duration accounts for 90.28% of split gain), Streamlit UI with WHO BMI stratification.",
+      stack: ["Python", "XGBoost", "Scikit-Learn", "Joblib", "Pandas", "Streamlit"],
       githubUrl: "https://github.com/anurag004-coder/CaloriesBurntPrediction_App"
     }
   ] as CompactProject[]

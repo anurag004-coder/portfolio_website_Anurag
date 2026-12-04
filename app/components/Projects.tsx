@@ -123,7 +123,7 @@ export default function Projects() {
             Other Shipped Projects
           </h3>
           <p style={{ fontSize: "0.92rem", color: "var(--text-secondary)", marginBottom: "1.5rem" }}>
-            Domain-specific sequence models and batch NLP interfaces deployed to the cloud.
+            Full-stack ML interfaces and domain-specific Transformer classifiers deployed to the cloud.
           </p>
 
           <div className="compact-projects-list">
