@@ -214,6 +214,7 @@ export const portfolioData = {
       diagramSrc: "/projects/studymind-arch.svg",
       imageAlt: "StudyMind grounded chat UI displaying verified inline citations and source previews",
       diagramAlt: "StudyMind grounded retrieval and citation verification architecture diagram",
+      liveUrl: "https://studymind-app-blue.vercel.app",
       githubUrl: "https://github.com/anurag004-coder/studymind"
     },
     {
