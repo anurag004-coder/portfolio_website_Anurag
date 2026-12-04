@@ -319,7 +319,7 @@ export const portfolioData = {
         "DistilBERT encoder (66.95M parameters) hosted on Hugging Face Hub, Streamlit Cloud deployment with Plotly distribution charts and Model Card documentation.",
       stack: ["Python", "PyTorch", "Hugging Face Transformers", "Streamlit", "Plotly"],
       liveUrl: "https://custom-sentiment-analysis-dashboard-fine-tuned-ai-model-pkgxql.streamlit.app/",
-      githubUrl: "https://github.com/anurag004-coder/Custom-Sentiment-Analysis-Dashboard-fine-tuned-AI-model."
+      githubUrl: "https://github.com/anurag004-coder/Custom-Sentiment-Analysis-Dashboard"
     }
   ] as CompactProject[],
 
